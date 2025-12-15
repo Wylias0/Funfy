@@ -1,0 +1,80 @@
+<Window
+    x:Class="App.DownloadModal"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:App"
+    Title="Select DLC:"
+    Width="500"
+    Height="400"
+    Background="#1E1E1E"
+    CanResize="False"
+    WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Заголовок  -->
+        <TextBlock
+            Grid.Row="0"
+            Margin="0,0,0,15"
+            FontSize="16"
+            FontWeight="Bold"
+            Foreground="White"
+            Text="Select DLC:" />
+
+        <!--  Список DLC - ItemsControl создаст чекбоксы автоматически  -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="DlcListControl">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="local:DlcItem">
+                        <CheckBox
+                            Margin="0,5"
+                            Content="{Binding DisplayText}"
+                            FontSize="14"
+                            Foreground="White"
+                            IsChecked="{Binding IsSelected}"
+                            IsEnabled="{Binding IsEnabled}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!--  Кнопки  -->
+        <StackPanel
+            Grid.Row="2"
+            Margin="0,20,0,0"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal"
+            Spacing="10">
+            <Button
+                Width="130"
+                Height="35"
+                Background="#4CAF50"
+                Click="SelectAll"
+                Content="Selecte all"
+                FontWeight="Bold"
+                Foreground="White" />
+            <Button
+                x:Name="BtnDownload"
+                Width="130"
+                Height="35"
+                Background="#4CAF50"
+                Click="DownloadSelected_Click"
+                Content="📥 Download"
+                FontWeight="Bold"
+                Foreground="White" />
+
+            <Button
+                Width="100"
+                Height="35"
+                Background="#555"
+                Click="CancelButton_Click"
+                Content="❌ Cancel"
+                Foreground="White" />
+        </StackPanel>
+    </Grid>
+</Window>

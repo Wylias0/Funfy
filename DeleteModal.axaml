@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:App"
+        x:Class="App.DeleteModal"
+        Title="Delete DLC"
+        Width="500"
+        Height="400"
+        WindowStartupLocation="CenterOwner"
+        Background="#1E1E1E"
+        CanResize="False"
+        >
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0"
+                   Text="Select DLC to delete:"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   Margin="0,0,0,15"/>
+
+        <!-- Список DLC - ItemsControl создаст чекбоксы автоматически -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="DlcListControl">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="local:DlcItem">
+                        <CheckBox Content="{Binding DisplayText}"
+                                  FontSize="14"
+                                  Foreground="White"
+                                  IsChecked="{Binding IsSelected}"
+                                  IsEnabled="{Binding IsDownloaded}"
+                                  Margin="0,5"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,20,0,0"
+                    Spacing="10">
+            <Button Content="🗑️ Delete Selected"
+                    Width="150"
+                    Height="35"
+                    Background="#F44336"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Click = "DeleteButton_Click"/>
+            
+            <Button Content="❌ Cancel"
+                    Width="80"
+                    Height="35"
+                    Background="#555"
+                    Foreground="White"
+                    Click = "CancelButton_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

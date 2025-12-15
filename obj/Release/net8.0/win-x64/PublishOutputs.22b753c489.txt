@@ -1,0 +1,5 @@
+/home/tolya/DevProject/App/App/bin/Release/net8.0/win-x64/publish/App.pdb
+/home/tolya/DevProject/App/App/bin/Release/net8.0/win-x64/publish/av_libglesv2.dll
+/home/tolya/DevProject/App/App/bin/Release/net8.0/win-x64/publish/libHarfBuzzSharp.dll
+/home/tolya/DevProject/App/App/bin/Release/net8.0/win-x64/publish/libSkiaSharp.dll
+/home/tolya/DevProject/App/App/bin/Release/net8.0/win-x64/publish/App.exe

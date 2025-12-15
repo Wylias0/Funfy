@@ -1,0 +1,2 @@
+/home/tolya/DevProject/Fluffy/publish/windows/App.pdb
+/home/tolya/DevProject/Fluffy/publish/windows/App.exe

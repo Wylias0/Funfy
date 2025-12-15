@@ -1,0 +1,258 @@
+<Window
+    x:Class="App.MainWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:App"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="FUNFY"
+    Width="918"
+    Height="732"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    Background="#ff242223"
+    mc:Ignorable="d"
+    CanResize="False"
+    >
+
+    <Window.Styles>
+        <!--  Кастомный ControlTemplate без hover эффектов  -->
+        <Style Selector="Button">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border
+                        Name="border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="2">
+                        <ContentPresenter
+                            Name="contentPresenter"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <!--  Стиль для терминала  -->
+        <Style Selector="Border#TerminalBorder">
+            <Setter Property="Background" Value="#0c0c0c" />
+            <Setter Property="BorderBrush" Value="#3c3c3c" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="2" />
+        </Style>
+
+        <!--  Стиль для текста терминала  -->
+        <Style Selector="ScrollViewer#ConsoleScrollViewer">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+
+        <Style Selector="TextBlock#ConsoleOutput">
+            <Setter Property="FontFamily" Value="Consolas, Courier New, monospace" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="#cccccc" />
+        </Style>
+
+        <!--  Стиль для логотипа  -->
+        <Style Selector="TextBlock#LogoText">
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="FontWeight" Value="Black" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Opacity" Value="0.9" />
+        </Style>
+    </Window.Styles>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Консоль/терминал на всю верхнюю область  -->
+        <Border
+            x:Name="TerminalBorder"
+            Grid.Row="0"
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
+            Margin="10"
+            Background="#0c0c0c">
+            <Grid>
+                <!--  Логотип FUNFY поверх консоли  -->
+                <TextBlock
+                    x:Name="LogoText"
+                    Margin="20,20,0,0"
+                    FontSize="30"
+                    FontWeight="Black"
+                    Foreground="White"
+                    Opacity="0.9">
+                    FUNFY
+                </TextBlock>
+
+                <!--  Консольный вывод  -->
+                <ScrollViewer
+                    x:Name="ConsoleScrollViewer"
+                    Margin="0,80,0,0"
+                    Padding="10"
+                    HorizontalScrollBarVisibility="Auto"
+                    VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock x:Name="ConsoleOutput" TextWrapping="Wrap" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!--  Прогресс-бар внизу консоли  -->
+                <Border
+                    x:Name="ProgressBarContainer"
+                    Height="25"
+                    Margin="5"
+                    VerticalAlignment="Bottom"
+                    Background="#1e1e1e"
+                    BorderBrush="#3c3c3c"
+                    BorderThickness="1"
+                    CornerRadius="2">
+                    <Grid>
+                        <!--  Фон прогресс-бара  -->
+                        <Border Background="#0c0c0c" CornerRadius="2" />
+
+                        <!--  Прогресс  -->
+                        <Border
+                            x:Name="ProgressBarFill"
+                            Width="0"
+                            Background="#007acc"
+                            CornerRadius="2" />
+
+                        <!--  Текст прогресса  -->
+                        <TextBlock
+                            x:Name="ProgressText"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            FontWeight="SemiBold"
+                            Foreground="White"
+                            Text="Ready" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!--  Нижняя панель с кнопками  -->
+        <Grid
+            Grid.Row="1"
+            Grid.ColumnSpan="3"
+            Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <!--  Левая колонка кнопок  -->
+            <StackPanel
+                Grid.Column="0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+                <Button
+                    x:Name="BtnDownload"
+                    Width="200"
+                    Height="40"
+                    Margin="0,0,0,10"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Background="#fff"
+                    Click="DownloadButton_Click"
+                    FontWeight="Black"
+                    Foreground="black">
+                    Download
+                </Button>
+                <Button
+                    x:Name="BtnRepair"
+                    Width="200"
+                    Height="40"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Background="#fff"
+                    Click="RepairButton_Click"
+                    FontWeight="Black"
+                    Foreground="black">
+                    Repair
+                </Button>
+            </StackPanel>
+
+            <!--  Центральная колонка кнопок  -->
+            <StackPanel
+                Grid.Column="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+                <Button
+                    x:Name="BtnDelete"
+                    Width="200"
+                    Height="40"
+                    Margin="0,0,0,10"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Background="#fff"
+                    Click="DeleteButton_Click"
+                    FontWeight="Black"
+                    Foreground="black">
+                    Delete
+                </Button>
+                <Button
+                    Width="200"
+                    Height="40"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Background="#fff"
+                    FontWeight="Black"
+                    Foreground="black"
+                    Click="ContactButton_Click">
+                    Contact
+                </Button>
+            </StackPanel>
+
+            <!--  Правая колонка кнопок  -->
+            <StackPanel
+                Grid.Column="2"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+                <Button
+                    x:Name="selectBtn"
+                    Width="200"
+                    Height="40"
+                    Margin="0,0,0,10"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Background="#fff"
+                    Click="PathButton_Click"
+                    FontWeight="Black"
+                    Foreground="black">
+                    Select game folder
+                </Button>
+                <!--  Статус выбранной папки  -->
+                <TextBlock
+                    x:Name="FolderStatusText"
+                    HorizontalAlignment="Center"
+                    x:DataType="local:MainWindow"
+                    Foreground="Red"
+                    Text="Folder not selected" />
+            </StackPanel>
+        </Grid>
+
+        <!--  Разделительные линии  -->
+        <GridSplitter
+            Grid.Row="0"
+            Grid.ColumnSpan="3"
+            Height="3"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Bottom"
+            Background="#fff" />
+    </Grid>
+</Window>

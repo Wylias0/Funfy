@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "last_updated": "2024-12-15",
+  "dlc_list": [
+    {
+      "id": "__Installer",
+      "name": "__Installer",
+      "size": "355,863 MB",
+      "required": true,
+      "url": "link",
+      "IsDownloaded": true,
+      "FileName": ""
+    },
+    ]
+}

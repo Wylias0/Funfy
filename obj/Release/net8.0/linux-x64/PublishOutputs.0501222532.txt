@@ -1,0 +1,2 @@
+/home/tolya/DevProject/Fluffy/publish/linux/App.pdb
+/home/tolya/DevProject/Fluffy/publish/linux/App
